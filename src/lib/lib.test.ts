@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { cv } from "../data/cv";
+import { formatMonth, formatRange } from "./dates";
+import { toJsonLd, toJsonResume, toVCard } from "./exports";
+import { formatMetric, parseMetric } from "./metric";
+import { matches, techIndex } from "./tech";
+
+describe("dates", () => {
+  it("formats months and ranges", () => {
+    expect(formatMonth("2026-04")).toBe("Apr 2026");
+    expect(formatRange("2025-04", "2025-09")).toBe("Apr 2025 – Sep 2025");
+    expect(formatRange("2026-04", null)).toBe("Apr 2026 – Present");
+  });
+  it("rejects bad months", () => {
+    expect(() => formatMonth("2026-13")).toThrow();
+  });
+});
+
+describe("metrics", () => {
+  it.each([
+    ["~80%", "~", 80, "%"],
+    ["75%", "", 75, "%"],
+    ["<30 s", "<", 30, " s"],
+    ["1.5x", "", 1.5, "x"],
+  ])("parses %s", (value, prefix, number, suffix) => {
+    const m = parseMetric(value);
+    expect(m).toMatchObject({ prefix, number, suffix });
+    if (!m) throw new Error("not parsed");
+    expect(formatMetric(m, number)).toBe(value);
+  });
+  it("returns null without a number", () => {
+    expect(parseMetric("n/a")).toBeNull();
+  });
+});
+
+describe("tech filter", () => {
+  it("counts each technology once per item, most used first", () => {
+    const index = techIndex(cv);
+    expect(index[0]).toEqual({ name: "RAG", count: 4 });
+    const counts = index.map((t) => t.count);
+    expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  });
+  it("matches all selected technologies", () => {
+    expect(matches(["A", "B"], new Set())).toBe(true);
+    expect(matches(["A", "B"], new Set(["A"]))).toBe(true);
+    expect(matches(["A", "B"], new Set(["A", "C"]))).toBe(false);
+  });
+});
+
+describe("exports", () => {
+  it("builds a JSON Resume with every job", () => {
+    const r = toJsonResume(cv);
+    expect(r.basics.name).toBe(cv.name);
+    expect(r.work).toHaveLength(cv.jobs.length);
+    expect(r.work[0]).not.toHaveProperty("endDate");
+  });
+  it("builds a vCard", () => {
+    const v = toVCard(cv);
+    expect(v).toMatch(/^BEGIN:VCARD\r\nVERSION:4\.0\r\n/);
+    expect(v).toContain(`EMAIL:${cv.email}`);
+    expect(v).toContain("N:Abebe;Getachew;;;");
+  });
+  it("builds schema.org JSON-LD", () => {
+    expect(toJsonLd(cv)).toMatchObject({ "@type": "Person", name: cv.name });
+  });
+});

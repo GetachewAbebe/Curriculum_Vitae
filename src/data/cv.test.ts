@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { cv } from "./cv";
+import { cvSchema } from "./schema";
+
+describe("CV data", () => {
+  it("matches the schema", () => {
+    const result = cvSchema.safeParse(cv);
+    expect(result.success, JSON.stringify(result.error?.issues, null, 2)).toBe(true);
+  });
+
+  it("has unique job and project ids", () => {
+    const ids = [...cv.jobs.map((j) => j.id), ...cv.projects.map((p) => p.id)];
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("lists jobs newest first, each ending after it starts", () => {
+    for (const j of cv.jobs) if (j.end) expect(j.end >= j.start, j.id).toBe(true);
+    const starts = cv.jobs.map((j) => j.start);
+    expect(starts).toEqual([...starts].sort().reverse());
+  });
+
+  it("has no duplicate tech tags within an item", () => {
+    for (const item of [...cv.jobs, ...cv.projects]) {
+      expect(new Set(item.tech).size, item.id).toBe(item.tech.length);
+    }
+  });
+});

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getachewabebe.github.io/Curriculum_Vitae/sitemap.xml

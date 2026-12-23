@@ -1,0 +1,6 @@
+{
+  "recurse": true,
+  "timeout": 15000,
+  "retry": true,
+  "skip": ["^mailto:", "^https://www\\.linkedin\\.com", "^https://getachewabebe\\.github\\.io"]
+}

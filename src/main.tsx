@@ -1,0 +1,20 @@
+import "@fontsource-variable/figtree";
+import "./styles/main.css";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { App } from "./App";
+import { cv } from "./data/cv";
+import { updated } from "./updated";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("#root is missing from index.html");
+
+const app = (
+  <StrictMode>
+    <App cv={cv} updated={updated} />
+  </StrictMode>
+);
+
+// The build prerenders the page; the dev server does not.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

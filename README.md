@@ -1,4 +1,94 @@
 # Getachew Abebe: CV
 
-My CV as a webpage. Edit `index.html` and push to `main`: GitHub Actions
-rebuilds the PDF from the page and publishes both to GitHub Pages.
+[![CI](https://github.com/GetachewAbebe/Curriculum_Vitae/actions/workflows/ci.yml/badge.svg)](https://github.com/GetachewAbebe/Curriculum_Vitae/actions/workflows/ci.yml)
+
+My CV as an interactive React site, prerendered to static HTML and published to
+GitHub Pages with a PDF printed from the same page.
+
+**Live:** <https://getachewabebe.github.io/Curriculum_Vitae/>
+**PDF:** <https://getachewabebe.github.io/Curriculum_Vitae/Getachew_Abebe_CV.pdf>
+**JSON Resume:** <https://getachewabebe.github.io/Curriculum_Vitae/resume.json>
+
+## Updating the CV
+
+All content lives in **`src/data/cv.ts`**. Edit it and push: the website, PDF,
+JSON Resume, contact card and structured data are all generated from it. Its
+shape is defined in `src/data/schema.ts`, and the build fails with a clear
+message if the content does not match.
+
+Each job and project has a `tech` list, which feeds the technology filter.
+Projects take an optional `caseStudy` (problem, approach, result), shown as an
+expandable section on the site and in full in the PDF.
+
+## Features
+
+- **Technology filter:** pick technologies to see the roles and projects that used them.
+- **Light and dark themes,** following the system until the visitor chooses.
+- **Sticky section navigation** that marks the section in view.
+- **Copy email** button and a downloadable **contact card** (vCard).
+- **Animated key results**, switched off for visitors who prefer reduced motion.
+- **Works without JavaScript:** the page is prerendered, so search engines,
+  applicant tracking systems and link previews see the full CV.
+- **SEO:** canonical URL, Open Graph card, schema.org `Person` data, sitemap.
+
+## Stack
+
+| Area                         | Tools                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------- |
+| UI                           | React 19, TypeScript (strict), hand-written CSS, self-hosted Figtree font              |
+| Build                        | Vite, server-side prerendering, Playwright for the PDF                                 |
+| Content                      | Typed data file validated with Zod; JSON Resume export                                 |
+| Unit and component tests     | Vitest, Testing Library                                                                |
+| End-to-end and accessibility | Playwright, axe-core (WCAG 2.2 AA, light and dark, desktop and mobile)                 |
+| Code quality                 | ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier, html-validate, linkinator |
+| CI/CD                        | GitHub Actions, GitHub Pages, Dependabot                                               |
+
+## Working on it
+
+Requires Node 22+.
+
+```bash
+npm ci                         # install
+npx playwright install chromium  # once, for the PDF and browser tests
+npm run dev                    # live-reloading dev server
+npm run build                  # dist/: prerendered site, PDF, resume.json, vCard
+npm run preview                # serve dist/ locally
+npm run check                  # everything CI runs
+```
+
+| Script                         | What it does                                          |
+| ------------------------------ | ----------------------------------------------------- |
+| `npm test`                     | Unit and component tests                              |
+| `npm run test:e2e`             | Browser tests and accessibility scans against `dist/` |
+| `npm run lint`                 | ESLint, plus HTML validation of the built page        |
+| `npm run typecheck` / `format` | TypeScript, Prettier                                  |
+| `npm run images`               | Regenerate the link preview card and touch icon       |
+
+The PDF build fails if it runs past 3 pages (`MAX_PAGES=2 npm run build` to
+tighten it). Print styles are in the `@media print` block of
+`src/styles/main.css`.
+
+## Project layout
+
+```
+src/
+  data/cv.ts          The CV content: edit this
+  data/schema.ts      Its shape and validation rules
+  components/         Hero, Nav, Metrics, TechFilter, Experience, Projects, ...
+  hooks/              Theme and active-section hooks
+  lib/                Dates, metrics, filter logic, JSON Resume / vCard / JSON-LD
+  styles/main.css     Screen and print styles
+  main.tsx            Browser entry (hydrates the prerendered page)
+  entry-server.tsx    Prerender entry
+e2e/                  Playwright tests
+public/               Portrait, icons, link preview card, robots.txt, sitemap
+scripts/              Prerender, PDF and image scripts
+assets/source/        Original photo and templates for generated images
+```
+
+## Continuous integration
+
+Every push and pull request runs type checking, formatting, unit tests, the
+build, ESLint, HTML validation, browser and accessibility tests, and a link
+check. Pull requests get the printed PDF as a downloadable artifact. Pushes to
+`main` deploy to GitHub Pages only when everything passes.
