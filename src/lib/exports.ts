@@ -11,6 +11,7 @@ export function toJsonResume(cv: CV) {
       ...(cv.phone ? { phone: cv.phone } : {}),
       url: cv.siteUrl,
       summary: cv.summary,
+      ...(cv.location ? { location: { city: cv.location.city, region: cv.location.country } } : {}),
       profiles: cv.profiles,
     },
     work: cv.jobs.map((j) => ({
@@ -49,6 +50,18 @@ export function toJsonLd(cv: CV) {
     image: `${cv.siteUrl}portrait.webp`,
     email: `mailto:${cv.email}`,
     ...(cv.phone ? { telephone: cv.phone } : {}),
+    ...(cv.location
+      ? {
+          homeLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: cv.location.city,
+              addressCountry: cv.location.country,
+            },
+          },
+        }
+      : {}),
     sameAs: cv.profiles.map((p) => p.url),
     alumniOf: cv.education
       .filter((e) => e.kind === "degree")

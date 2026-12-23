@@ -18,7 +18,10 @@ export function Footer({ cv, updated }: { cv: CV; updated: { iso: string; text: 
           )}
           {cv.profiles.map((p) => (
             <li key={p.network}>
-              <a href={p.url}>{p.network}</a>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                {p.network}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>

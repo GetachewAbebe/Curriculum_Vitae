@@ -24,6 +24,20 @@ describe("CV data", () => {
     expect(ends).toEqual([...ends].sort().reverse());
   });
 
+  it("lists every technology used in roles and projects under Skills", () => {
+    // Applicant tracking systems match keywords against the skills section.
+    const skills = new Set(cv.skills.flatMap((s) => s.items.map((i) => i.toLowerCase())));
+    const missing = [...cv.jobs, ...cv.projects]
+      .flatMap((x) => x.tech)
+      .filter((t) => !skills.has(t.toLowerCase()));
+    expect([...new Set(missing)], "add these to skills in src/data/cv.ts").toEqual([]);
+  });
+
+  it("has no duplicate skills", () => {
+    const all = cv.skills.flatMap((s) => s.items.map((i) => i.toLowerCase()));
+    expect(all.length).toBe(new Set(all).size);
+  });
+
   it("has no duplicate tech tags within an item", () => {
     for (const item of [...cv.jobs, ...cv.projects]) {
       expect(new Set(item.tech).size, item.id).toBe(item.tech.length);

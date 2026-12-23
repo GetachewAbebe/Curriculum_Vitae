@@ -47,7 +47,10 @@ export const cvSchema = z.object({
     .string()
     .regex(/^\+[1-9]\d{7,14}$/, "Use E.164, e.g. +251910214944")
     .optional(),
-  location: z.string().optional(),
+  /** Shown beside the contact links, e.g. { city: "Addis Ababa", country: "Ethiopia", note: "open to remote" }. */
+  location: z
+    .object({ city: z.string().min(1), country: z.string().min(1), note: z.string().min(1).optional() })
+    .optional(),
   profiles: z.array(z.object({ network: z.string(), url: z.url(), username: z.string() })),
   metrics: z
     .array(z.object({ value: z.string().min(1), label: z.string().min(1) }))

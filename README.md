@@ -16,6 +16,12 @@ JSON Resume, contact card and structured data are all generated from it. Its
 shape is defined in `src/data/schema.ts`, and the build fails with a clear
 message if the content does not match.
 
+Optional fields: `phone` (international format, e.g. `+251910214944`) and
+`location` (`{ city, country, note }`, e.g. note `"open to remote"`), both shown
+in the header and the PDF when set. A unit test fails if a technology in a job
+or project is missing from `skills`, since screening systems match keywords
+against the skills section.
+
 Each job and project has a `tech` list, which feeds the technology filter.
 Projects take an optional `caseStudy` (problem, approach, result), shown as an
 expandable section on the site and in full in the PDF.
@@ -25,7 +31,7 @@ expandable section on the site and in full in the PDF.
 - **Technology filter:** pick technologies to see the roles and projects that used them.
 - **Light and dark themes,** following the system until the visitor chooses.
 - **Sticky section navigation** that marks the section in view.
-- **Copy email** button and a tap-to-call phone link.
+- **Contact icons:** email opens a new message, phone shows the number on click, LinkedIn and GitHub open in a new tab.
 - **Animated key results**, switched off for visitors who prefer reduced motion.
 - **Works without JavaScript:** the page is prerendered, so search engines,
   applicant tracking systems and link previews see the full CV.
@@ -85,6 +91,17 @@ public/               Portrait, icons, link preview card, robots.txt, sitemap
 scripts/              Prerender, PDF and image scripts
 assets/source/        Original photo and templates for generated images
 ```
+
+## Pre-commit check
+
+`npm install` sets up a Git pre-commit hook (`.githooks/pre-commit`) that:
+
+1. stops the commit if a new file in `src/`, `e2e/`, `scripts/` or `public/`
+   isn't staged, so CI never builds without it,
+2. formats staged files with Prettier and re-stages them,
+3. runs the type check and unit tests.
+
+Skip it once with `git commit --no-verify`.
 
 ## Continuous integration
 

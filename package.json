@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/pdf.mjs",
     "preview": "vite preview",
@@ -19,7 +20,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:links": "linkinator dist --config .linkinatorrc.json",
-    "images": "scripts/render-images.sh",
+    "images": "node scripts/render-images.mjs",
     "check": "npm run typecheck && npm run format:check && npm test && npm run build && npm run lint && npm run test:e2e && npm run test:links"
   },
   "devDependencies": {

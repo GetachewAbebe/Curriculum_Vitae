@@ -332,6 +332,12 @@ h1 {
   font-weight: 500;
   text-decoration: none;
 }
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
 .links a:hover {
   color: #fff;
   text-decoration: underline;

@@ -3,6 +3,7 @@ import { cv } from "../data/cv";
 import { formatMonth, formatRange } from "./dates";
 import { toJsonLd, toJsonResume } from "./exports";
 import { formatMetric, parseMetric } from "./metric";
+import { formatLocation } from "./location";
 import { formatPhone } from "./phone";
 import { matches, techIndex } from "./tech";
 
@@ -57,6 +58,19 @@ describe("exports", () => {
   });
   it("builds schema.org JSON-LD", () => {
     expect(toJsonLd(cv)).toMatchObject({ "@type": "Person", name: cv.name, telephone: "+251910214944" });
+  });
+});
+
+describe("location", () => {
+  it("formats city, country and an optional note", () => {
+    expect(formatLocation({ city: "Addis Ababa", country: "Ethiopia" })).toBe("Addis Ababa, Ethiopia");
+    expect(formatLocation({ city: "Addis Ababa", country: "Ethiopia", note: "open to remote" })).toBe(
+      "Addis Ababa, Ethiopia · open to remote",
+    );
+  });
+  it("is added to JSON-LD when set", () => {
+    const ld = toJsonLd({ ...cv, location: { city: "Addis Ababa", country: "Ethiopia" } });
+    expect(ld).toMatchObject({ homeLocation: { address: { addressLocality: "Addis Ababa" } } });
   });
 });
 

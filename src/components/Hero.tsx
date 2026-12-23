@@ -1,11 +1,13 @@
 import type { CV } from "../data/schema";
+import { formatLocation } from "../lib/location";
 import { formatPhone } from "../lib/phone";
 import { Icon, type IconName } from "./Icon";
 import { EmailIcon, PhoneReveal } from "./Contact";
 
 export const PDF_FILE = "Getachew_Abebe_CV.pdf";
 
-const iconFor = (network: string): IconName => (network === "GitHub" ? "github" : "linkedin");
+const PROFILE_ICONS: Record<string, IconName> = { linkedin: "linkedin", github: "github" };
+const iconFor = (network: string): IconName => PROFILE_ICONS[network.toLowerCase()] ?? "link";
 
 export function Hero({ cv }: { cv: CV }) {
   return (
@@ -32,12 +34,19 @@ export function Hero({ cv }: { cv: CV }) {
             )}
             {cv.profiles.map((p) => (
               <li key={p.network}>
-                <a href={p.url} rel="me">
+                <a href={p.url} target="_blank" rel="me noopener noreferrer">
                   <Icon name={iconFor(p.network)} />
                   {p.network}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}
+            {cv.location && (
+              <li className="loc">
+                <Icon name="pin" />
+                {formatLocation(cv.location)}
+              </li>
+            )}
           </ul>
         </div>
         <figure className="por">

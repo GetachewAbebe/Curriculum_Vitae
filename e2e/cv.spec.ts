@@ -81,6 +81,17 @@ test("the phone icon shows the number until something else is clicked", async ({
   await expect(number).toBeHidden();
 });
 
+test("LinkedIn and GitHub open in a new tab", async ({ page }) => {
+  for (const area of [page.getByRole("banner"), page.getByRole("contentinfo")]) {
+    for (const name of ["LinkedIn", "GitHub"]) {
+      const link = area.getByRole("link", { name: new RegExp(`^${name}`) });
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      await expect(link).toHaveAccessibleName(`${name} (opens in a new tab)`);
+    }
+  }
+});
+
 test("downloads are served", async ({ request }) => {
   for (const path of ["Getachew_Abebe_CV.pdf", "resume.json", "portrait.webp", "og-image.png"]) {
     const res = await request.get(path);
