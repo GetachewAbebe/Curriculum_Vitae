@@ -35,7 +35,7 @@ expandable section on the site and in full in the PDF.
 
 | Area                         | Tools                                                                                  |
 | ---------------------------- | -------------------------------------------------------------------------------------- |
-| UI                           | React 19, TypeScript (strict), hand-written CSS, self-hosted Figtree font              |
+| UI                           | React 19, TypeScript (strict), hand-written CSS, self-hosted Source Serif 4 and Inter fonts              |
 | Build                        | Vite, server-side prerendering, Playwright for the PDF                                 |
 | Content                      | Typed data file validated with Zod; JSON Resume export                                 |
 | Unit and component tests     | Vitest, Testing Library                                                                |

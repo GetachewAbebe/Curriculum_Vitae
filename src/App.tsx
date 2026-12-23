@@ -48,28 +48,42 @@ export function App({ cv, updated }: AppProps) {
       <Metrics metrics={cv.metrics} />
       <main>
         <section className="band" id="experience" aria-labelledby="h-experience">
-          <div className="w">
+          <div className="w rail">
             <h2 id="h-experience">Experience</h2>
-            <TechFilter tech={tech} selected={selected} onToggle={toggle} onClear={clear} summary={summary} />
-            <Experience jobs={cv.jobs} selected={selected} />
+            <div>
+              <TechFilter
+                tech={tech}
+                selected={selected}
+                onToggle={toggle}
+                onClear={clear}
+                summary={summary}
+              />
+              <Experience jobs={cv.jobs} selected={selected} />
+            </div>
           </div>
         </section>
 
         <section className="band proj" id="projects" aria-labelledby="h-projects">
-          <div className="w">
-            <h2 id="h-projects">Projects</h2>
+          <div className="w rail">
+            <h2 id="h-projects">Selected projects</h2>
             <Projects projects={cv.projects} selected={selected} />
           </div>
         </section>
 
         <section className="band" id="skills" aria-labelledby="h-skills">
-          <div className="w">
-            <h2 id="h-skills">Technical skills</h2>
-            <dl className="four">
+          <div className="w rail">
+            <h2 id="h-skills">Skills</h2>
+            <dl className="skills">
               {cv.skills.map((s) => (
                 <div key={s.group}>
                   <dt>{s.group}</dt>
-                  <dd>{s.items.join(", ")}</dd>
+                  <dd>
+                    <ul>
+                      {s.items.map((i) => (
+                        <li key={i}>{i}</li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -77,17 +91,19 @@ export function App({ cv, updated }: AppProps) {
         </section>
 
         <section className="band tint" id="education" aria-labelledby="h-education">
-          <div className="w">
-            <h2 id="h-education">Education and training</h2>
-            <div className="three">
+          <div className="w rail">
+            <h2 id="h-education">Education</h2>
+            <ol className="edu">
               {cv.education.map((e) => (
-                <article key={e.title}>
-                  <h3>{e.title}</h3>
-                  <p className="o">{e.org}</p>
-                  <p>{formatRange(e.start, e.end)}</p>
-                </article>
+                <li key={e.title}>
+                  <p className="dates">{formatRange(e.start, e.end)}</p>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p className="org">{e.org}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
       </main>

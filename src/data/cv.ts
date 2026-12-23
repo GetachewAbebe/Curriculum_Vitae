@@ -176,6 +176,13 @@ export const cv: CV = {
   ],
   education: [
     {
+      title: "Intensive Training in AI, ML and Data Engineering",
+      org: "10 Academy",
+      start: "2024-02",
+      end: "2024-10",
+      kind: "training",
+    },
+    {
       title: "MSc in Information Systems",
       org: "Addis Ababa University",
       start: "2019-10",
@@ -188,13 +195,6 @@ export const cv: CV = {
       start: "2010-10",
       end: "2014-07",
       kind: "degree",
-    },
-    {
-      title: "Intensive Training in AI, ML and Data Engineering",
-      org: "10 Academy",
-      start: "2024-02",
-      end: "2024-10",
-      kind: "training",
     },
   ],
 };

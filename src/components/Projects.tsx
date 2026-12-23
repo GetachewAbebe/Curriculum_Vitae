@@ -4,7 +4,7 @@ import { Tags } from "./Tags";
 
 export function Projects({ projects, selected }: { projects: Project[]; selected: ReadonlySet<string> }) {
   return (
-    <div className="three">
+    <div className="cards">
       {projects.map((p) => {
         const hit = matches(p.tech, selected);
         return (
@@ -15,21 +15,23 @@ export function Projects({ projects, selected }: { projects: Project[]; selected
             data-match={hit}
           >
             <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
-            <p>{p.summary}</p>
-            {p.caseStudy && (
-              <details className="case">
-                <summary>Case study</summary>
-                <dl>
-                  <dt>Problem</dt>
-                  <dd>{p.caseStudy.problem}</dd>
-                  <dt>Approach</dt>
-                  <dd>{p.caseStudy.approach}</dd>
-                  <dt>Result</dt>
-                  <dd>{p.caseStudy.result}</dd>
-                </dl>
-              </details>
-            )}
-            <Tags tech={p.tech} selected={selected} />
+            <div className="more">
+              <p>{p.summary}</p>
+              {p.caseStudy && (
+                <details className="case">
+                  <summary>Case study</summary>
+                  <dl>
+                    <dt>Problem</dt>
+                    <dd>{p.caseStudy.problem}</dd>
+                    <dt>Approach</dt>
+                    <dd>{p.caseStudy.approach}</dd>
+                    <dt>Result</dt>
+                    <dd>{p.caseStudy.result}</dd>
+                  </dl>
+                </details>
+              )}
+              <Tags tech={p.tech} selected={selected} />
+            </div>
           </article>
         );
       })}

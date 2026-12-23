@@ -1,33 +1,45 @@
 import type { CV } from "../data/schema";
 import { CopyEmail } from "./CopyEmail";
+import { Icon, type IconName } from "./Icon";
 
 export const PDF_FILE = "Getachew_Abebe_CV.pdf";
 export const VCARD_FILE = "Getachew_Abebe.vcf";
 
+const iconFor = (network: string): IconName => (network === "GitHub" ? "github" : "linkedin");
+
 export function Hero({ cv }: { cv: CV }) {
   return (
     <header className="hero" id="top">
-      <div className="w">
+      <div className="w hero-in">
         <div className="say">
-          <h1>{cv.name}</h1>
           <p className="role">{cv.headline}</p>
+          <h1>{cv.name}</h1>
           <p className="sum">{cv.summary}</p>
-          <div className="go">
+          <div className="actions">
             <a className="btn" href={PDF_FILE} download>
-              Download PDF
+              <Icon name="download" />
+              Download CV
             </a>
-            <CopyEmail email={cv.email} />
-            {cv.profiles.map((p) => (
-              <a key={p.network} href={p.url} rel="me">
-                {p.network}
-              </a>
-            ))}
-            <a className="vcf" href={VCARD_FILE} download>
+            <a className="btn ghost" href={VCARD_FILE} download>
+              <Icon name="contact" />
               Save contact
             </a>
           </div>
+          <ul className="links" aria-label="Contact">
+            <li>
+              <CopyEmail email={cv.email} />
+            </li>
+            {cv.profiles.map((p) => (
+              <li key={p.network}>
+                <a href={p.url} rel="me">
+                  <Icon name={iconFor(p.network)} />
+                  {p.network}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="por">
+        <figure className="por">
           <img
             src="portrait.webp"
             width={765}
@@ -35,7 +47,7 @@ export function Hero({ cv }: { cv: CV }) {
             alt={`Portrait of ${cv.name}`}
             fetchPriority="high"
           />
-        </div>
+        </figure>
       </div>
     </header>
   );

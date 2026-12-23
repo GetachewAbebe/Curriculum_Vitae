@@ -18,7 +18,7 @@ describe("App", () => {
   it("filters experience and projects by technology", async () => {
     const user = userEvent.setup();
     render(<App cv={cv} updated={updated} />);
-    const group = screen.getByRole("group", { name: /filter experience and projects/i });
+    const group = screen.getByRole("group", { name: /filter by technology/i });
     const chip = within(group).getByRole("button", { name: /^Playwright/ });
 
     await user.click(chip);
@@ -31,5 +31,17 @@ describe("App", () => {
     await user.click(within(group).getByRole("button", { name: "Clear filter" }));
     expect(chip).toHaveAttribute("aria-pressed", "false");
     expect(screen.getByTestId("job-mint")).toHaveAttribute("data-match", "true");
+  });
+
+  it("shows the most used technologies first, and all on request", async () => {
+    const user = userEvent.setup();
+    render(<App cv={cv} updated={updated} />);
+    const group = screen.getByRole("group", { name: /filter by technology/i });
+    expect(within(group).queryByRole("button", { name: /^Tableau/ })).toBeNull();
+
+    const more = within(group).getByRole("button", { name: /Show all/ });
+    await user.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
+    expect(within(group).getByRole("button", { name: /^Tableau/ })).toBeInTheDocument();
   });
 });

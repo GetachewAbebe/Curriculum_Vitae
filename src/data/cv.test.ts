@@ -19,6 +19,11 @@ describe("CV data", () => {
     expect(starts).toEqual([...starts].sort().reverse());
   });
 
+  it("lists education newest first", () => {
+    const ends = cv.education.map((e) => e.end);
+    expect(ends).toEqual([...ends].sort().reverse());
+  });
+
   it("has no duplicate tech tags within an item", () => {
     for (const item of [...cv.jobs, ...cv.projects]) {
       expect(new Set(item.tech).size, item.id).toBe(item.tech.length);
