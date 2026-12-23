@@ -42,6 +42,11 @@ export const cvSchema = z.object({
   summary: z.string().min(1),
   siteUrl: z.url(),
   email: z.email(),
+  /** E.164, e.g. "+251910214944". */
+  phone: z
+    .string()
+    .regex(/^\+[1-9]\d{7,14}$/, "Use E.164, e.g. +251910214944")
+    .optional(),
   location: z.string().optional(),
   profiles: z.array(z.object({ network: z.string(), url: z.url(), username: z.string() })),
   metrics: z

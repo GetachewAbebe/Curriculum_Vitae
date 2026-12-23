@@ -1,6 +1,6 @@
 // Renders the React app to static HTML in dist/index.html, so the CV reads
 // without JavaScript (search engines, applicant tracking systems, the PDF).
-// Also validates the CV data and writes resume.json and the vCard.
+// Also validates the CV data and writes resume.json.
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = `${root}dist/`;
 const ssr = `${root}dist-ssr/entry-server.js`;
 
-const { render, cv, cvSchema, toJsonLd, toJsonResume, toVCard, VCARD_FILE } = await import(ssr);
+const { render, cv, cvSchema, toJsonLd, toJsonResume } = await import(ssr);
 
 const check = cvSchema.safeParse(cv);
 if (!check.success) {
@@ -28,6 +28,5 @@ const html = template
 
 await writeFile(`${dist}index.html`, html);
 await writeFile(`${dist}resume.json`, `${JSON.stringify(toJsonResume(cv), null, 2)}\n`);
-await writeFile(`${dist}${VCARD_FILE}`, toVCard(cv));
 await rm(`${root}dist-ssr`, { recursive: true, force: true });
-console.log("Prerendered dist/index.html, wrote resume.json and the vCard");
+console.log("Prerendered dist/index.html, wrote resume.json");

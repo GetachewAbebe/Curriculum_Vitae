@@ -15,5 +15,4 @@ export function render(): string {
 }
 
 export { cvSchema } from "./data/schema";
-export { toJsonLd, toJsonResume, toVCard } from "./lib/exports";
-export { VCARD_FILE } from "./components/Hero";
+export { toJsonLd, toJsonResume } from "./lib/exports";

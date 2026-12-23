@@ -1,9 +1,9 @@
 import type { CV } from "../data/schema";
-import { CopyEmail } from "./CopyEmail";
+import { formatPhone } from "../lib/phone";
 import { Icon, type IconName } from "./Icon";
+import { Reveal } from "./Reveal";
 
 export const PDF_FILE = "Getachew_Abebe_CV.pdf";
-export const VCARD_FILE = "Getachew_Abebe.vcf";
 
 const iconFor = (network: string): IconName => (network === "GitHub" ? "github" : "linkedin");
 
@@ -20,15 +20,16 @@ export function Hero({ cv }: { cv: CV }) {
               <Icon name="download" />
               Download CV
             </a>
-            <a className="btn ghost" href={VCARD_FILE} download>
-              <Icon name="contact" />
-              Save contact
-            </a>
           </div>
           <ul className="links" aria-label="Contact">
             <li>
-              <CopyEmail email={cv.email} />
+              <Reveal kind="email" href={`mailto:${cv.email}`} text={cv.email} />
             </li>
+            {cv.phone && (
+              <li>
+                <Reveal kind="phone" href={`tel:${cv.phone}`} text={formatPhone(cv.phone)} />
+              </li>
+            )}
             {cv.profiles.map((p) => (
               <li key={p.network}>
                 <a href={p.url} rel="me">

@@ -21,6 +21,7 @@ test("content is in the HTML before JavaScript runs", async ({ request }) => {
   const html = await (await request.get("./")).text();
   expect(html).toContain("<h1>Getachew Abebe</h1>");
   expect(html).toContain("Relevance Lab");
+  expect(html).toContain('href="tel:+251910214944"');
   expect(html).toContain('"@type": "Person"');
 });
 
@@ -54,19 +55,30 @@ test("section links scroll and mark the current section", async ({ page }) => {
 test("copy email puts the address on the clipboard", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.getByRole("button", { name: "Copy email address" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Show email address" }).click();
+  await page.getByRole("banner").getByRole("button", { name: "Copy email address" }).click();
   await expect(page.getByText("Email address copied")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("gechachin@gmail.com");
 });
 
+test("email and phone are revealed on click", async ({ page }) => {
+  const header = page.getByRole("banner");
+  const phone = header.getByRole("link", { name: "+251 91 021 4944" });
+  await expect(phone).toBeHidden();
+  const show = header.getByRole("button", { name: "Show phone number" });
+  await show.click();
+  await expect(phone).toBeVisible();
+  await expect(phone).toHaveAttribute("href", "tel:+251910214944");
+  await expect(header.getByRole("button", { name: "Hide phone number" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await header.getByRole("button", { name: "Hide phone number" }).click();
+  await expect(phone).toBeHidden();
+});
+
 test("downloads are served", async ({ request }) => {
-  for (const path of [
-    "Getachew_Abebe_CV.pdf",
-    "Getachew_Abebe.vcf",
-    "resume.json",
-    "portrait.webp",
-    "og-image.png",
-  ]) {
+  for (const path of ["Getachew_Abebe_CV.pdf", "resume.json", "portrait.webp", "og-image.png"]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
   }

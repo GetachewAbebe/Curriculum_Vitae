@@ -316,20 +316,11 @@ h1 {
 .btn:hover {
   background: #e3c58f;
 }
-.btn.ghost {
-  background: transparent;
-  color: var(--on-deep);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
-}
-.btn.ghost:hover {
-  box-shadow: inset 0 0 0 1px var(--gold);
-  color: var(--gold);
-}
 .links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 26px;
+  gap: 6px 22px;
   margin-top: 22px;
   color: var(--on-deep-soft);
 }
@@ -345,17 +336,67 @@ h1 {
   color: #fff;
   text-decoration: underline;
 }
-.copy {
+/* Email and phone: icon buttons that reveal the value */
+.rv {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+}
+.rv-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: transparent;
+  color: var(--on-deep);
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background-color 0.15s;
+}
+.rv-btn:hover,
+.rv.open .rv-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.rv.open .rv-btn {
+  background: rgb(210 173 111 / 0.12);
+}
+.rv-val {
+  display: none;
+  align-items: center;
+}
+.rv-pi {
+  display: none;
+}
+.rv.open .rv-val {
+  display: inline-flex;
+  animation: rv-in 0.18s ease-out;
+}
+@keyframes rv-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+.rv-val a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-deep);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(210 173 111 / 0.6);
 }
 .copy-btn {
   display: inline-grid;
   place-items: center;
   width: 36px;
   height: 36px;
-  margin-left: 4px;
+  margin-left: 2px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -367,7 +408,7 @@ h1 {
 }
 .toast {
   position: absolute;
-  left: 27px;
+  left: 54px;
   top: 100%;
   font-size: 13.5px;
   color: var(--gold);
@@ -776,6 +817,7 @@ footer {
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -861,9 +903,26 @@ footer {
     font-size: 10pt;
     max-width: none;
   }
+  .rv-btn {
+    display: none;
+  }
+  .rv-val {
+    display: inline-flex;
+  }
+  .rv-val a {
+    min-height: 0;
+    text-decoration: none;
+  }
+  .rv-pi {
+    display: inline-flex;
+    margin-right: 5px;
+  }
   .links {
+    display: flex;
+    flex-wrap: nowrap;
     margin-top: 3mm;
-    gap: 0 7mm;
+    gap: 0 5mm;
+    white-space: nowrap;
   }
   .links a {
     min-height: 0;

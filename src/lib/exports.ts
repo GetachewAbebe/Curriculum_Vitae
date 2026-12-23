@@ -8,6 +8,7 @@ export function toJsonResume(cv: CV) {
       name: cv.name,
       label: cv.headline,
       email: cv.email,
+      ...(cv.phone ? { phone: cv.phone } : {}),
       url: cv.siteUrl,
       summary: cv.summary,
       profiles: cv.profiles,
@@ -37,25 +38,6 @@ export function toJsonResume(cv: CV) {
   };
 }
 
-const esc = (s: string) => s.replace(/[\\,;]/g, (c) => `\\${c}`);
-
-/** A vCard 4.0 contact card. */
-export function toVCard(cv: CV): string {
-  const [first = "", ...rest] = cv.name.split(" ");
-  return [
-    "BEGIN:VCARD",
-    "VERSION:4.0",
-    `FN:${esc(cv.name)}`,
-    `N:${esc(rest.join(" "))};${esc(first)};;;`,
-    `TITLE:${esc(cv.headline)}`,
-    `EMAIL:${cv.email}`,
-    `URL:${cv.siteUrl}`,
-    ...cv.profiles.map((p) => `URL;TYPE=${p.network.toLowerCase()}:${p.url}`),
-    "END:VCARD",
-    "",
-  ].join("\r\n");
-}
-
 /** schema.org Person, for the page's JSON-LD block. */
 export function toJsonLd(cv: CV) {
   return {
@@ -66,6 +48,7 @@ export function toJsonLd(cv: CV) {
     url: cv.siteUrl,
     image: `${cv.siteUrl}portrait.webp`,
     email: `mailto:${cv.email}`,
+    ...(cv.phone ? { telephone: cv.phone } : {}),
     sameAs: cv.profiles.map((p) => p.url),
     alumniOf: cv.education
       .filter((e) => e.kind === "degree")

@@ -25,7 +25,7 @@ expandable section on the site and in full in the PDF.
 - **Technology filter:** pick technologies to see the roles and projects that used them.
 - **Light and dark themes,** following the system until the visitor chooses.
 - **Sticky section navigation** that marks the section in view.
-- **Copy email** button and a downloadable **contact card** (vCard).
+- **Copy email** button and a tap-to-call phone link.
 - **Animated key results**, switched off for visitors who prefer reduced motion.
 - **Works without JavaScript:** the page is prerendered, so search engines,
   applicant tracking systems and link previews see the full CV.
@@ -51,7 +51,7 @@ Requires Node 22+.
 npm ci                         # install
 npx playwright install chromium  # once, for the PDF and browser tests
 npm run dev                    # live-reloading dev server
-npm run build                  # dist/: prerendered site, PDF, resume.json, vCard
+npm run build                  # dist/: prerendered site, PDF, resume.json
 npm run preview                # serve dist/ locally
 npm run check                  # everything CI runs
 ```
@@ -76,7 +76,7 @@ src/
   data/schema.ts      Its shape and validation rules
   components/         Hero, Nav, Metrics, TechFilter, Experience, Projects, ...
   hooks/              Theme and active-section hooks
-  lib/                Dates, metrics, filter logic, JSON Resume / vCard / JSON-LD
+  lib/                Dates, metrics, filter logic, JSON Resume / JSON-LD, phone format
   styles/main.css     Screen and print styles
   main.tsx            Browser entry (hydrates the prerendered page)
   entry-server.tsx    Prerender entry

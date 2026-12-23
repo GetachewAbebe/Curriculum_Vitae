@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { cv } from "../data/cv";
 import { formatMonth, formatRange } from "./dates";
-import { toJsonLd, toJsonResume, toVCard } from "./exports";
+import { toJsonLd, toJsonResume } from "./exports";
 import { formatMetric, parseMetric } from "./metric";
+import { formatPhone } from "./phone";
 import { matches, techIndex } from "./tech";
 
 describe("dates", () => {
@@ -54,13 +55,16 @@ describe("exports", () => {
     expect(r.work).toHaveLength(cv.jobs.length);
     expect(r.work[0]).not.toHaveProperty("endDate");
   });
-  it("builds a vCard", () => {
-    const v = toVCard(cv);
-    expect(v).toMatch(/^BEGIN:VCARD\r\nVERSION:4\.0\r\n/);
-    expect(v).toContain(`EMAIL:${cv.email}`);
-    expect(v).toContain("N:Abebe;Getachew;;;");
-  });
   it("builds schema.org JSON-LD", () => {
-    expect(toJsonLd(cv)).toMatchObject({ "@type": "Person", name: cv.name });
+    expect(toJsonLd(cv)).toMatchObject({ "@type": "Person", name: cv.name, telephone: "+251910214944" });
+  });
+});
+
+describe("phone", () => {
+  it("groups Ethiopian mobile numbers", () => {
+    expect(formatPhone("+251910214944")).toBe("+251 91 021 4944");
+  });
+  it("leaves other numbers as given", () => {
+    expect(formatPhone("+442071234567")).toBe("+442071234567");
   });
 });
