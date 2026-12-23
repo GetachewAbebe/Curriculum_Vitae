@@ -1,7 +1,7 @@
 import type { CV } from "../data/schema";
 import { formatPhone } from "../lib/phone";
 import { Icon, type IconName } from "./Icon";
-import { Reveal } from "./Reveal";
+import { EmailIcon, PhoneReveal } from "./Contact";
 
 export const PDF_FILE = "Getachew_Abebe_CV.pdf";
 
@@ -23,11 +23,11 @@ export function Hero({ cv }: { cv: CV }) {
           </div>
           <ul className="links" aria-label="Contact">
             <li>
-              <Reveal kind="email" href={`mailto:${cv.email}`} text={cv.email} />
+              <EmailIcon email={cv.email} />
             </li>
             {cv.phone && (
               <li>
-                <Reveal kind="phone" href={`tel:${cv.phone}`} text={formatPhone(cv.phone)} />
+                <PhoneReveal number={formatPhone(cv.phone)} />
               </li>
             )}
             {cv.profiles.map((p) => (

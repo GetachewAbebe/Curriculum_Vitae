@@ -1,0 +1,58 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { Icon } from "./Icon";
+
+/** Envelope icon that opens a new email in the visitor's mail app. */
+export function EmailIcon({ email }: { email: string }) {
+  return (
+    <a className="ic" href={`mailto:${email}`} aria-label={`Email ${email}`} title={email}>
+      <Icon name="mail" />
+      {/* The PDF can't be clicked, so print shows the address. */}
+      <span className="print-only">{email}</span>
+    </a>
+  );
+}
+
+/**
+ * Phone icon that shows the number beside it. Clicking anything else
+ * (another icon, the page) or pressing Escape hides it again.
+ */
+export function PhoneReveal({ number }: { number: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <span ref={ref} className={open ? "rv open" : "rv"}>
+      <button
+        type="button"
+        className="ic"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={open ? "Hide phone number" : "Show phone number"}
+        title={open ? "Hide phone number" : "Show phone number"}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name="phone" />
+      </button>
+      <span className="rv-val" id={id}>
+        {number}
+      </span>
+    </span>
+  );
+}

@@ -336,14 +336,8 @@ h1 {
   color: #fff;
   text-decoration: underline;
 }
-/* Email and phone: icon buttons that reveal the value */
-.rv {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.rv-btn {
+/* Email and phone icons */
+.ic {
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -357,23 +351,32 @@ h1 {
     color 0.15s,
     background-color 0.15s;
 }
-.rv-btn:hover,
-.rv.open .rv-btn {
+.links a.ic {
+  display: inline-grid;
+  gap: 0;
+}
+.ic:hover,
+.rv.open .ic {
   border-color: var(--gold);
   color: var(--gold);
 }
-.rv.open .rv-btn {
+.rv.open .ic {
   background: rgb(210 173 111 / 0.12);
+}
+.rv {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 .rv-val {
   display: none;
-  align-items: center;
-}
-.rv-pi {
-  display: none;
+  color: var(--on-deep);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
 }
 .rv.open .rv-val {
-  display: inline-flex;
+  display: inline;
   animation: rv-in 0.18s ease-out;
 }
 @keyframes rv-in {
@@ -382,37 +385,8 @@ h1 {
     transform: translateX(-4px);
   }
 }
-.rv-val a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--on-deep);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: rgb(210 173 111 / 0.6);
-}
-.copy-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-left: 2px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--on-deep-soft);
-}
-.copy-btn:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.1);
-}
-.toast {
-  position: absolute;
-  left: 54px;
-  top: 100%;
-  font-size: 13.5px;
-  color: var(--gold);
-  white-space: nowrap;
+.print-only {
+  display: none;
 }
 
 /* Portrait in an arch, resting on the bottom edge of the hero */
@@ -844,8 +818,6 @@ footer {
   .skip,
   .filter,
   .actions,
-  .copy-btn,
-  .toast,
   footer {
     display: none;
   }
@@ -903,19 +875,24 @@ footer {
     font-size: 10pt;
     max-width: none;
   }
-  .rv-btn {
-    display: none;
-  }
-  .rv-val {
+  .ic,
+  .links a.ic {
     display: inline-flex;
-  }
-  .rv-val a {
-    min-height: 0;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: inherit;
     text-decoration: none;
   }
-  .rv-pi {
-    display: inline-flex;
-    margin-right: 5px;
+  .print-only,
+  .rv-val {
+    display: inline;
+  }
+  .rv {
+    gap: 5px;
   }
   .links {
     display: flex;

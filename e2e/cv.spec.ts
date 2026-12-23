@@ -21,7 +21,7 @@ test("content is in the HTML before JavaScript runs", async ({ request }) => {
   const html = await (await request.get("./")).text();
   expect(html).toContain("<h1>Getachew Abebe</h1>");
   expect(html).toContain("Relevance Lab");
-  expect(html).toContain('href="tel:+251910214944"');
+  expect(html).toContain('href="mailto:gechachin@gmail.com"');
   expect(html).toContain('"@type": "Person"');
 });
 
@@ -52,29 +52,33 @@ test("section links scroll and mark the current section", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Projects" })).toBeInViewport();
 });
 
-test("copy email puts the address on the clipboard", async ({ page, context, browserName }) => {
-  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.getByRole("banner").getByRole("button", { name: "Show email address" }).click();
-  await page.getByRole("banner").getByRole("button", { name: "Copy email address" }).click();
-  await expect(page.getByText("Email address copied")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("gechachin@gmail.com");
+test("the email icon opens a new email", async ({ page }) => {
+  const email = page.getByRole("banner").getByRole("link", { name: "Email gechachin@gmail.com" });
+  await expect(email).toHaveAttribute("href", "mailto:gechachin@gmail.com");
 });
 
-test("email and phone are revealed on click", async ({ page }) => {
+test("the phone icon shows the number until something else is clicked", async ({ page }) => {
   const header = page.getByRole("banner");
-  const phone = header.getByRole("link", { name: "+251 91 021 4944" });
-  await expect(phone).toBeHidden();
-  const show = header.getByRole("button", { name: "Show phone number" });
-  await show.click();
-  await expect(phone).toBeVisible();
-  await expect(phone).toHaveAttribute("href", "tel:+251910214944");
-  await expect(header.getByRole("button", { name: "Hide phone number" })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
-  await header.getByRole("button", { name: "Hide phone number" }).click();
-  await expect(phone).toBeHidden();
+  const number = header.getByText("+251 91 021 4944");
+  const button = header.getByRole("button", { name: /phone number/ });
+  await expect(number).toBeHidden();
+
+  await button.click();
+  await expect(number).toBeVisible();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+
+  // Another icon: pressing it (without following the link) closes the number.
+  await header.getByRole("link", { name: /^Email/ }).dispatchEvent("pointerdown");
+  await expect(number).toBeHidden();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+
+  await button.click();
+  await page.keyboard.press("Escape");
+  await expect(number).toBeHidden();
+
+  await button.click();
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(number).toBeHidden();
 });
 
 test("downloads are served", async ({ request }) => {
