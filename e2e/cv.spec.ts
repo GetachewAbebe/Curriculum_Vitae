@@ -92,6 +92,18 @@ test("LinkedIn and GitHub open in a new tab", async ({ page }) => {
   }
 });
 
+test("the footer offers email, the CV and a way back to the top", async ({ page }) => {
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("heading", { name: "Contact" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Email me" })).toHaveAttribute(
+    "href",
+    "mailto:gechachin@gmail.com",
+  );
+  await expect(footer.getByRole("link", { name: "Download CV" })).toHaveAttribute("download", "");
+  await footer.getByRole("link", { name: "Back to top" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+});
+
 test("downloads are served", async ({ request }) => {
   for (const path of ["Getachew_Abebe_CV.pdf", "resume.json", "portrait.webp", "og-image.png"]) {
     const res = await request.get(path);

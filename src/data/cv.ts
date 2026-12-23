@@ -12,6 +12,7 @@ export const cv: CV = {
     "I architect domain-specific RAG applications and agentic workflows, from multimodal document intelligence to autonomous browser agents. Currently delivering AI solutions at EthSwitch, including a conversational assistant for the Central Billing Platform.",
   siteUrl: "https://getachewabebe.github.io/Curriculum_Vitae/",
   email: "gechachin@gmail.com",
+  contactLine: "The quickest way to reach me is email.",
   phone: "+251910214944",
   profiles: [
     { network: "LinkedIn", url: "https://www.linkedin.com/in/getachewabebea/", username: "getachewabebea" },

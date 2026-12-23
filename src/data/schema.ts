@@ -42,6 +42,8 @@ export const cvSchema = z.object({
   summary: z.string().min(1),
   siteUrl: z.url(),
   email: z.email(),
+  /** One sentence above the contact buttons at the end of the page. */
+  contactLine: z.string().min(1),
   /** E.164, e.g. "+251910214944". */
   phone: z
     .string()

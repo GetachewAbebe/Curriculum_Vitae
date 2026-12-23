@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 
 /** Envelope icon that opens a new email in the visitor's mail app. */
 export function EmailIcon({ email }: { email: string }) {
@@ -8,6 +8,27 @@ export function EmailIcon({ email }: { email: string }) {
       <Icon name="mail" />
       {/* The PDF can't be clicked, so print shows the address. */}
       <span className="print-only">{email}</span>
+    </a>
+  );
+}
+
+const PROFILE_ICONS: Record<string, IconName> = { linkedin: "linkedin", github: "github" };
+
+/** LinkedIn, GitHub and other profiles as icons that open in a new tab. */
+export function ProfileIcon({ network, url, rel }: { network: string; url: string; rel?: string }) {
+  return (
+    <a
+      className="ic"
+      href={url}
+      target="_blank"
+      rel={`${rel ? `${rel} ` : ""}noopener noreferrer`}
+      title={network}
+    >
+      <Icon name={PROFILE_ICONS[network.toLowerCase()] ?? "link"} />
+      <span className="sr-only">{network} (opens in a new tab)</span>
+      <span className="print-only" aria-hidden="true">
+        {network}
+      </span>
     </a>
   );
 }
