@@ -3,6 +3,7 @@ import { cv } from "../data/cv";
 import { formatMonth, formatRange } from "./dates";
 import { toJsonLd, toJsonResume } from "./exports";
 import { formatMetric, parseMetric } from "./metric";
+import { heroFacts, yearsSince } from "./facts";
 import { formatLocation } from "./location";
 import { formatPhone } from "./phone";
 import { matches, techIndex } from "./tech";
@@ -80,5 +81,24 @@ describe("phone", () => {
   });
   it("leaves other numbers as given", () => {
     expect(formatPhone("+442071234567")).toBe("+442071234567");
+  });
+});
+
+describe("hero facts", () => {
+  it("counts whole years from the first job", () => {
+    expect(yearsSince("2015-04", "2026-12-23")).toBe(11);
+    expect(yearsSince("2015-04", "2026-03-01")).toBe(10);
+  });
+  it("derives the current role, roles and organizations", () => {
+    expect(heroFacts(cv, "2026-12-23")).toEqual({
+      current: "Relevance Lab, for EthSwitch",
+      years: 11,
+      roles: 5,
+      orgs: 4,
+    });
+  });
+  it("leaves out the current role when every job has ended", () => {
+    const past = { ...cv, jobs: cv.jobs.map((j) => ({ ...j, end: j.end ?? "2026-11" })) };
+    expect(heroFacts(past, "2026-12-23").current).toBeNull();
   });
 });

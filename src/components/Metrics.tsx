@@ -38,7 +38,9 @@ function CountUp({ value }: { value: string }) {
     };
   }, [value]);
 
-  // Screen readers get the final value at once, not every animation frame.
+  // While animating, screen readers get the final value at once, not every frame.
+  // At rest it is plain text, so copying the page doesn't double the number.
+  if (text === value) return <b ref={ref}>{value}</b>;
   return (
     <b ref={ref}>
       <span aria-hidden="true">{text}</span>

@@ -44,7 +44,7 @@ export function App({ cv, updated }: AppProps) {
         Skip to experience
       </a>
       <Nav name={cv.name} />
-      <Hero cv={cv} />
+      <Hero cv={cv} asOf={updated.iso} />
       <Metrics metrics={cv.metrics} />
       <main>
         <section className="band" id="experience" aria-labelledby="h-experience">

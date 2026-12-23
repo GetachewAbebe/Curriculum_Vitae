@@ -23,9 +23,9 @@ export function ProfileIcon({ network, url, rel }: { network: string; url: strin
       target="_blank"
       rel={`${rel ? `${rel} ` : ""}noopener noreferrer`}
       title={network}
+      aria-label={`${network} (opens in a new tab)`}
     >
       <Icon name={PROFILE_ICONS[network.toLowerCase()] ?? "link"} />
-      <span className="sr-only">{network} (opens in a new tab)</span>
       <span className="print-only" aria-hidden="true">
         {network}
       </span>

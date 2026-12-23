@@ -1,19 +1,39 @@
 import type { CV } from "../data/schema";
+import { heroFacts } from "../lib/facts";
 import { formatLocation } from "../lib/location";
 import { formatPhone } from "../lib/phone";
 import { Icon } from "./Icon";
 import { EmailIcon, PhoneReveal, ProfileIcon } from "./Contact";
+import { Network } from "./Network";
 
 export const PDF_FILE = "Getachew_Abebe_CV.pdf";
 
-export function Hero({ cv }: { cv: CV }) {
+export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
+  const facts = heroFacts(cv, asOf);
   return (
     <header className="hero" id="top">
       <div className="w hero-in">
         <div className="say">
+          {facts.current && (
+            <p className="now">
+              <span className="dot" aria-hidden="true" />
+              Currently at {facts.current}
+            </p>
+          )}
           <p className="role">{cv.headline}</p>
           <h1>{cv.name}</h1>
           <p className="sum">{cv.summary}</p>
+          <ul className="facts" aria-label="At a glance">
+            <li>
+              <b>{facts.years}+</b> years in AI and software
+            </li>
+            <li>
+              <b>{facts.roles}</b> roles
+            </li>
+            <li>
+              <b>{facts.orgs}</b> organizations
+            </li>
+          </ul>
           <div className="actions">
             <a className="btn" href={PDF_FILE} download>
               <Icon name="download" />
@@ -42,15 +62,18 @@ export function Hero({ cv }: { cv: CV }) {
             )}
           </ul>
         </div>
-        <figure className="por">
-          <img
-            src="portrait.webp"
-            width={765}
-            height={900}
-            alt={`Portrait of ${cv.name}`}
-            fetchPriority="high"
-          />
-        </figure>
+        <div className="art">
+          <Network />
+          <figure className="por">
+            <img
+              src="portrait.webp"
+              width={765}
+              height={900}
+              alt={`Portrait of ${cv.name}`}
+              fetchPriority="high"
+            />
+          </figure>
+        </div>
       </div>
     </header>
   );
