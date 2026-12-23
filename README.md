@@ -33,15 +33,15 @@ expandable section on the site and in full in the PDF.
 
 ## Stack
 
-| Area                         | Tools                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| UI                           | React 19, TypeScript (strict), hand-written CSS, self-hosted Source Serif 4 and Inter fonts              |
-| Build                        | Vite, server-side prerendering, Playwright for the PDF                                 |
-| Content                      | Typed data file validated with Zod; JSON Resume export                                 |
-| Unit and component tests     | Vitest, Testing Library                                                                |
-| End-to-end and accessibility | Playwright, axe-core (WCAG 2.2 AA, light and dark, desktop and mobile)                 |
-| Code quality                 | ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier, html-validate, linkinator |
-| CI/CD                        | GitHub Actions, GitHub Pages, Dependabot                                               |
+| Area                         | Tools                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------- |
+| UI                           | React 19, TypeScript (strict), hand-written CSS, self-hosted Source Serif 4 and Inter fonts |
+| Build                        | Vite, server-side prerendering, Playwright for the PDF                                      |
+| Content                      | Typed data file validated with Zod; JSON Resume export                                      |
+| Unit and component tests     | Vitest, Testing Library                                                                     |
+| End-to-end and accessibility | Playwright, axe-core (WCAG 2.2 AA, light and dark, desktop and mobile)                      |
+| Code quality                 | ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier, html-validate, linkinator      |
+| CI/CD                        | GitHub Actions, GitHub Pages, Dependabot                                                    |
 
 ## Working on it
 
