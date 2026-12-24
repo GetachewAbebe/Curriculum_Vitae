@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CV } from "../data/schema";
+import { useEdit } from "../edit/context";
+import { AddButton, Ed, ItemTools } from "../edit/fields";
 import { formatMetric, parseMetric } from "../lib/metric";
 
 const DURATION = 1100;
@@ -50,15 +52,29 @@ function CountUp({ value }: { value: string }) {
 }
 
 export function Metrics({ metrics }: { metrics: CV["metrics"] }) {
+  const { editing, insert } = useEdit();
   return (
     <section className="key" aria-label="Key results">
       <div className="w">
-        {metrics.map((m) => (
-          <p key={m.label}>
-            <CountUp value={m.value} />
-            {m.label}
+        {metrics.map((m, i) => (
+          <p key={i}>
+            {editing ? (
+              <b>
+                <Ed path={["metrics", i, "value"]} value={m.value} label="Figure" />
+              </b>
+            ) : (
+              <CountUp value={m.value} />
+            )}
+            <Ed path={["metrics", i, "label"]} value={m.label} label="What the figure measures" />
+            <ItemTools path={["metrics", i]} label="key result" count={metrics.length} />
           </p>
         ))}
+        {editing && metrics.length < 4 && (
+          <AddButton
+            label="key result"
+            onAdd={() => insert(["metrics"], { value: "10%", label: "What improved" })}
+          />
+        )}
       </div>
     </section>
   );

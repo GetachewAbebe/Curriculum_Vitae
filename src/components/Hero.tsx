@@ -2,6 +2,8 @@ import type { CV } from "../data/schema";
 import { heroFacts } from "../lib/facts";
 import { formatLocation } from "../lib/location";
 import { formatPhone } from "../lib/phone";
+import { useEdit } from "../edit/context";
+import { AddButton, Ed, EdRow, ItemTools } from "../edit/fields";
 import { Icon } from "./Icon";
 import { EmailIcon, PhoneReveal, ProfileIcon } from "./Contact";
 import { Network } from "./Network";
@@ -10,6 +12,7 @@ export const PDF_FILE = "Getachew_Abebe_CV.pdf";
 
 export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
   const facts = heroFacts(cv, asOf);
+  const { editing } = useEdit();
   return (
     <header className="hero" id="top">
       <div className="w hero-in">
@@ -20,9 +23,15 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
               Now: {facts.current}
             </p>
           )}
-          <p className="role">{cv.headline}</p>
-          <h1>{cv.name}</h1>
-          <p className="sum">{cv.summary}</p>
+          <h1>
+            <Ed path={["name"]} value={cv.name} label="Name" />
+          </h1>
+          <p className="role">
+            <Ed path={["headline"]} value={cv.headline} label="Headline" />
+          </p>
+          <p className="sum">
+            <Ed path={["summary"]} value={cv.summary} label="Summary" />
+          </p>
           <ul className="facts" aria-label="At a glance">
             <li>
               <b>{facts.years}+</b> years in AI and software
@@ -61,6 +70,7 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
               </a>
             </li>
           </ul>
+          {editing && <ContactEditor cv={cv} />}
         </div>
         <div className="art">
           <Network />
@@ -76,5 +86,44 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
         </div>
       </div>
     </header>
+  );
+}
+
+/** Contact details that show as icons on the page, edited as fields. Edit mode only. */
+function ContactEditor({ cv }: { cv: CV }) {
+  const { insert } = useEdit();
+  return (
+    <div className="ed-panel">
+      <p className="ed-panel-title">Contact details</p>
+      <EdRow path={["email"]} value={cv.email} label="Email" type="email" />
+      <EdRow
+        path={["phone"]}
+        value={cv.phone}
+        label="Phone"
+        type="tel"
+        placeholder="+251910214944"
+        optional
+      />
+      <EdRow path={["location", "city"]} value={cv.location?.city} label="City" optional />
+      <EdRow path={["location", "country"]} value={cv.location?.country} label="Country" optional />
+      <EdRow path={["location", "note"]} value={cv.location?.note} label="Location note" optional />
+      <p className="ed-panel-title">Profiles</p>
+      {cv.profiles.map((p, i) => (
+        <div key={i} className="ed-profile">
+          <EdRow path={["profiles", i, "network"]} value={p.network} label="Network" />
+          <EdRow path={["profiles", i, "url"]} value={p.url} label="Link" type="url" />
+          <EdRow path={["profiles", i, "username"]} value={p.username} label="Username" />
+          <ItemTools path={["profiles", i]} label="profile" count={cv.profiles.length} />
+        </div>
+      ))}
+      <AddButton
+        label="profile"
+        onAdd={() => insert(["profiles"], { network: "Website", url: "https://example.com", username: "me" })}
+      />
+      <p className="ed-note">
+        The badge (&ldquo;Now: …&rdquo;) and the figures under the summary come from your experience: the role
+        marked Present and its dates.
+      </p>
+    </div>
   );
 }

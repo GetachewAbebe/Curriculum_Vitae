@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="%CV_THEME%" data-default-palette="%CV_THEME%">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,6 +32,8 @@
       try {
         var t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var p = localStorage.getItem("palette");
+        if (%CV_THEMES%.indexOf(p) >= 0) document.documentElement.dataset.palette = p;
       } catch (e) {}
     </script>
     <!--jsonld-->

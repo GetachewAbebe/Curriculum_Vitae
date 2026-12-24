@@ -12,7 +12,7 @@ const { render, cv, cvSchema, toJsonLd, toJsonResume } = await import(ssr);
 
 const check = cvSchema.safeParse(cv);
 if (!check.success) {
-  console.error("src/data/cv.ts does not match the schema:");
+  console.error("src/data/cv.json does not match the schema:");
   for (const issue of check.error.issues) console.error(`  ${issue.path.join(".")}: ${issue.message}`);
   process.exit(1);
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PALETTE_IDS } from "../lib/palettes";
 
 /** "YYYY-MM" month, or null for "Present". */
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use YYYY-MM");
@@ -34,6 +35,20 @@ export const projectSchema = z.object({
     })
     .optional(),
   url: z.url().optional(),
+});
+
+/** A section you add yourself (awards, publications, languages...), shown after Education. */
+export const customSectionSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(1),
+  items: z.array(
+    z.object({
+      title: z.string().min(1),
+      /** Short line beside the title, e.g. a date or an organization. */
+      meta: z.string().min(1).optional(),
+      text: z.string().min(1).optional(),
+    }),
+  ),
 });
 
 export const cvSchema = z.object({
@@ -72,8 +87,13 @@ export const cvSchema = z.object({
       kind: z.enum(["degree", "training"]),
     }),
   ),
+  /** The site's default colour theme (visitors can switch). Default "teal". */
+  theme: z.enum(PALETTE_IDS).optional(),
+  /** Extra sections of your own, after Education. */
+  sections: z.array(customSectionSchema).optional(),
 });
 
 export type CV = z.infer<typeof cvSchema>;
 export type Job = z.infer<typeof jobSchema>;
 export type Project = z.infer<typeof projectSchema>;
+export type CustomSection = z.infer<typeof customSectionSchema>;

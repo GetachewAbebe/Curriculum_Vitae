@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { PALETTE_IDS } from "../src/lib/palettes";
 
 let errors: string[] = [];
 
@@ -36,14 +37,25 @@ test("the technology filter highlights matching work", async ({ page }) => {
   await expect(page.getByTestId("job-mint")).not.toHaveClass(/dim/);
 });
 
-test("the theme toggle switches and remembers the theme", async ({ page }) => {
+test("the theme menu switches colour and mode, and remembers both", async ({ page }) => {
   const html = page.locator("html");
-  await page.getByRole("button", { name: /switch to dark theme/i }).click();
+  const menu = page.getByRole("button", { name: "Theme" });
+  await expect(html).toHaveAttribute("data-palette", "teal");
+
+  await menu.click();
+  await page.getByRole("button", { name: "Navy & Gold" }).click();
+  await page.getByRole("button", { name: "Dark" }).click();
+  await expect(html).toHaveAttribute("data-palette", "navy");
   await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Navy & Gold" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Navy & Gold" })).toBeHidden();
+  await expect(menu).toBeFocused();
+
   await page.reload();
+  await expect(html).toHaveAttribute("data-palette", "navy");
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: /switch to light theme/i }).click();
-  await expect(html).toHaveAttribute("data-theme", "light");
 });
 
 test("section links scroll and mark the current section", async ({ page }) => {
@@ -120,15 +132,6 @@ test("no horizontal scrolling on a small phone", async ({ page }) => {
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`no WCAG 2.2 AA violations in the ${theme} theme`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-    await page.reload();
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
-  });
-
   test(`no WCAG violations with a filter active, ${theme} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.reload();
@@ -136,4 +139,22 @@ for (const theme of ["light", "dark"] as const) {
     const results = await new AxeBuilder({ page }).withTags(["wcag2aa", "wcag22aa"]).analyze();
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
+}
+
+// Every colour theme, in light and dark, must pass (contrast especially).
+for (const palette of PALETTE_IDS) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`no WCAG 2.2 AA violations: ${palette}, ${theme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+      await page.evaluate((p) => localStorage.setItem("palette", p), palette);
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("data-palette", palette);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual(
+        [],
+      );
+    });
+  }
 }

@@ -2,6 +2,8 @@ import type { CV } from "../data/schema";
 import { formatPhone } from "../lib/phone";
 import { CopyEmail, PhoneReveal, ProfileIcon } from "./Contact";
 import { PDF_FILE } from "./Hero";
+import { useEdit } from "../edit/context";
+import { Ed } from "../edit/fields";
 import { Icon, type IconName } from "./Icon";
 import { Network } from "./Network";
 
@@ -12,6 +14,7 @@ interface Props {
 
 /** Closing contact section and a slim bottom bar. Not printed: the PDF header has the contacts. */
 export function Footer({ cv, updated }: Props) {
+  const { editing } = useEdit();
   return (
     <>
       <PdfFooter cv={cv} />
@@ -22,16 +25,24 @@ export function Footer({ cv, updated }: Props) {
             <h2 id="h-contact">Contact</h2>
             <div className="contact-grid">
               <div className="contact-say">
-                {cv.availability && (
+                {(cv.availability || editing) && (
                   <p className="now">
                     <span className="dot" aria-hidden="true" />
-                    {cv.availability}
+                    <Ed
+                      path={["availability"]}
+                      value={cv.availability}
+                      label="Availability badge"
+                      placeholder="Availability badge (optional)"
+                      optional
+                    />
                   </p>
                 )}
                 <p className="contact-title">
                   Let&rsquo;s build something <em>intelligent</em> together.
                 </p>
-                <p className="contact-lead">{cv.contactLine}</p>
+                <p className="contact-lead">
+                  <Ed path={["contactLine"]} value={cv.contactLine} label="Closing line" />
+                </p>
               </div>
               <div className="contact-card">
                 <p className="card-label">Email</p>

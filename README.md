@@ -11,10 +11,24 @@ GitHub Pages with a PDF printed from the same page.
 
 ## Updating the CV
 
-All content lives in **`src/data/cv.ts`**. Edit it and push: the website, PDF,
+All content lives in **`src/data/cv.json`**. Edit it and push: the website, PDF,
 JSON Resume, contact card and structured data are all generated from it. Its
 shape is defined in `src/data/schema.ts`, and the build fails with a clear
 message if the content does not match.
+
+**Editing in the browser:** run `npm run dev`, open the page and press
+**✎ Edit CV** (bottom right). Click any text to change it; use ↑ ↓ ✕ to move or
+delete items, **+ Add** to add roles, highlights, projects, skills, education or
+whole new sections (awards, publications...). **Save** checks the CV against the
+schema and writes `src/data/cv.json`; then commit and push. The editor exists
+only on the dev server: the published site has no Edit button and no way to save.
+
+**Colour themes:** Teal & Brass (default), Navy & Gold, Burgundy & Cream,
+Forest & Copper and Charcoal & Coral, each in light and dark. Visitors pick one
+from the theme button in the top bar (remembered in their browser). The site's
+default, which the PDF also uses, is `theme` in `cv.json`; set it from
+**Site theme** in the editor toolbar. The colours live in `src/styles/main.css`
+under `[data-palette="…"]`, and the accessibility tests check every theme.
 
 Optional fields: `phone` (international format, e.g. `+251910214944`) and
 `location` (`{ city, country, note }`, e.g. note `"open to remote"`), both shown
@@ -78,7 +92,8 @@ tighten it). Print styles are in the `@media print` block of
 
 ```
 src/
-  data/cv.ts          The CV content: edit this
+  data/cv.json        The CV content: edit this (or in the browser, see above)
+  edit/               The browser editor (dev server only)
   data/schema.ts      Its shape and validation rules
   components/         Hero, Nav, Metrics, TechFilter, Experience, Projects, ...
   hooks/              Theme and active-section hooks

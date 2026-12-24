@@ -16,6 +16,6 @@ const app = (
   </StrictMode>
 );
 
-// The build prerenders the page; the dev server does not.
-if (root.hasChildNodes()) hydrateRoot(root, app);
+// The build prerenders the page; the dev server does not (its #root holds only the <!--app--> placeholder).
+if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);
