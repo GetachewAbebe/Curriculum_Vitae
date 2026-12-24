@@ -528,7 +528,8 @@ h1 {
     transform: translateX(-4px);
   }
 }
-.print-only {
+.print-only,
+.pdf-foot {
   display: none;
 }
 
@@ -1130,6 +1131,29 @@ h1 {
   .cv-dl,
   footer {
     display: none;
+  }
+  /* Slim teal band closing the PDF: clickable icons only */
+  .pdf-foot {
+    display: block;
+    margin-top: 8mm;
+    background: var(--deep);
+    color: var(--on-deep);
+    break-inside: avoid;
+  }
+  .pdf-foot ul {
+    display: flex;
+    justify-content: center;
+    gap: 5mm;
+    padding-block: 2.5mm;
+  }
+  .pdf-foot a {
+    display: grid;
+    place-items: center;
+    width: 7mm;
+    height: 7mm;
+    border: 0.6pt solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    color: var(--on-deep);
   }
   .dim .more {
     display: block;
