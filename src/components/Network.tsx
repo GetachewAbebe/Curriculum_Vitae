@@ -18,9 +18,9 @@ const EDGES = NODES.flatMap((a, i) =>
     .map((b) => [a, b] as const),
 );
 
-export function Network() {
+export function Network({ className = "net" }: { className?: string }) {
   return (
-    <svg className="net" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+    <svg className={className} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
       <g stroke="currentColor" strokeWidth="1.1" opacity="0.6">
         {EDGES.map(([a, b]) => (
           <line key={`${a.x},${a.y}-${b.x},${b.y}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />

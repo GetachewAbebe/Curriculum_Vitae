@@ -17,7 +17,7 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
           {facts.current && (
             <p className="now">
               <span className="dot" aria-hidden="true" />
-              Currently at {facts.current}
+              Now: {facts.current}
             </p>
           )}
           <p className="role">{cv.headline}</p>
@@ -34,13 +34,7 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
               <b>{facts.orgs}</b> organizations
             </li>
           </ul>
-          <div className="actions">
-            <a className="btn" href={PDF_FILE} download>
-              <Icon name="download" />
-              Download CV
-            </a>
-          </div>
-          <ul className="links" aria-label="Contact">
+          <ul className="links hero-links" aria-label="Contact">
             <li>
               <EmailIcon email={cv.email} />
             </li>
@@ -60,6 +54,12 @@ export function Hero({ cv, asOf }: { cv: CV; asOf: string }) {
                 {formatLocation(cv.location)}
               </li>
             )}
+            <li className="cv-dl">
+              <a className="btn" href={PDF_FILE} download>
+                <Icon name="download" />
+                Download CV
+              </a>
+            </li>
           </ul>
         </div>
         <div className="art">

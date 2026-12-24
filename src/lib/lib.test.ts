@@ -91,7 +91,7 @@ describe("hero facts", () => {
   });
   it("derives the current role, roles and organizations", () => {
     expect(heroFacts(cv, "2026-12-23")).toEqual({
-      current: "Relevance Lab, for EthSwitch",
+      current: "AI Engineer at Relevance Lab, working with EthSwitch",
       years: 11,
       roles: 5,
       orgs: 4,

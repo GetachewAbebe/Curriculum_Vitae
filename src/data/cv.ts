@@ -7,12 +7,14 @@ import type { CV } from "./schema";
 
 export const cv: CV = {
   name: "Getachew Abebe",
-  headline: "AI / ML Engineer and Data Scientist",
+  headline: "AI/ML Engineer · Data Scientist",
   summary:
-    "I architect domain-specific RAG applications and agentic workflows, from multimodal document intelligence to autonomous browser agents. Currently delivering AI solutions at EthSwitch, including a conversational assistant for the Central Billing Platform.",
+    "I build RAG applications and agentic workflows that hold up in production: document intelligence that cut vision-model costs by ~80%, contract search with 75% better context precision, and browser agents that transcribe meetings in under 30 seconds.",
   siteUrl: "https://getachewabebe.github.io/Curriculum_Vitae/",
   email: "gechachin@gmail.com",
-  contactLine: "The quickest way to reach me is email.",
+  availability: "Open to AI/ML roles and research collaborations",
+  contactLine:
+    "Whether it's a role, a research idea or a RAG system that needs building, email is the quickest way to reach me.",
   phone: "+251910214944",
   profiles: [
     { network: "LinkedIn", url: "https://www.linkedin.com/in/getachewabebea/", username: "getachewabebea" },

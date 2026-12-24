@@ -12,6 +12,39 @@ export function EmailIcon({ email }: { email: string }) {
   );
 }
 
+/**
+ * The email address as text with a Copy button, for visitors with no mail app
+ * set up. The button says "Copied" for a moment after it works.
+ */
+export function CopyEmail({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked (insecure page, permissions): the address stays visible to select by hand.
+    }
+  };
+
+  return (
+    <p className="mail-copy">
+      <a href={`mailto:${email}`}>{email}</a>
+      <button type="button" className="copy" onClick={copy}>
+        <Icon name={copied ? "check" : "copy"} size={16} />
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      </button>
+    </p>
+  );
+}
+
 const PROFILE_ICONS: Record<string, IconName> = { linkedin: "linkedin", github: "github" };
 
 /** LinkedIn, GitHub and other profiles as icons that open in a new tab. */

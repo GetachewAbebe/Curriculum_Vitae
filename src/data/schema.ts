@@ -42,7 +42,9 @@ export const cvSchema = z.object({
   summary: z.string().min(1),
   siteUrl: z.url(),
   email: z.email(),
-  /** One sentence above the contact buttons at the end of the page. */
+  /** Short badge above the closing heading, e.g. what you're open to. Leave out to hide it. */
+  availability: z.string().min(1).optional(),
+  /** One or two sentences under the closing heading at the end of the page. */
   contactLine: z.string().min(1),
   /** E.164, e.g. "+251910214944". */
   phone: z
