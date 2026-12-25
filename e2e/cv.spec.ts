@@ -93,9 +93,9 @@ test("the phone icon shows the number until something else is clicked", async ({
   await expect(number).toBeHidden();
 });
 
-test("LinkedIn and GitHub open in a new tab", async ({ page }) => {
+test("Portfolio, LinkedIn and GitHub open in a new tab", async ({ page }) => {
   for (const area of [page.getByRole("banner"), page.getByRole("contentinfo")]) {
-    for (const name of ["LinkedIn", "GitHub"]) {
+    for (const name of ["Portfolio", "LinkedIn", "GitHub"]) {
       const link = area.getByRole("link", { name: new RegExp(`^${name}`) });
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
